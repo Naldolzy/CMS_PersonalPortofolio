@@ -1,0 +1,114 @@
+@model CMS_PersonalPortofolio.WEB.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Beranda";
+}
+
+<section class="hero-section p-4 p-md-5 mb-5 shadow-sm">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-primary mb-2">Company Profile</span>
+            <h1 class="display-5 fw-bold mb-3">Solusi Digital Inovatif untuk Pertumbuhan Bisnis Anda</h1>
+            <p class="lead mb-4 opacity-75">
+                Kami membantu perusahaan membangun sistem informasi modern, andal, dan mudah dikelola melalui teknologi web terkini.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Blog" asp-action="Index" class="btn btn-light text-primary fw-semibold">
+                    Jelajahi Artikel
+                </a>
+                <a asp-controller="Home" asp-action="About" class="btn btn-outline-light">
+                    Tentang Kami
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Layanan Utama Kami</h3>
+        <p class="text-muted mb-0">Fokus kami adalah kualitas, keamanan, dan kemudahan pengelolaan sistem.</p>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-semibold text-primary">Pengembangan Web</h5>
+                    <p class="text-muted small mb-0">
+                        Membangun aplikasi web berbasis ASP.NET Core MVC dengan arsitektur N-Tier yang bersih dan terstruktur.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-semibold text-primary">Sistem Manajemen Konten</h5>
+                    <p class="text-muted small mb-0">
+                        Memudahkan tim internal memperbarui berita, kategori, dan informasi perusahaan secara cepat tanpa ubah kode.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-semibold text-primary">Konsultasi & Dukungan</h5>
+                    <p class="text-muted small mb-0">
+                        Pendampingan teknis berkelanjutan untuk memastikan performa dan keamanan aplikasi tetap terjaga.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="fw-bold mb-1">Artikel Terbaru</h3>
+            <p class="text-muted small mb-0">Informasi dan berita terkini dari perusahaan kami.</p>
+        </div>
+        <a asp-controller="Blog" asp-action="Index" class="btn btn-outline-primary btn-sm">Lihat Semua Artikel</a>
+    </div>
+
+    @if (Model.LatestArticles.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.LatestArticles)
+            {
+                var excerpt = item.Content.Length > 130
+                ? item.Content.Substring(0, 130) + "..."
+                : item.Content;
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm article-card">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-primary-subtle text-primary">@item.CategoryName</span>
+                                <small class="text-muted">@item.CreatedAt.ToString("dd MMM yyyy")</small>
+                            </div>
+                            <h5 class="card-title fw-semibold">
+                                <a asp-controller="Blog" asp-action="Detail" asp-route-id="@item.ArticleID"
+                                   class="text-dark text-decoration-none stretched-link">
+                                    @item.Title
+                                </a>
+                            </h5>
+                            <p class="card-text text-muted small flex-grow-1">@excerpt</p>
+                            <div class="text-muted small mt-2">
+                                Oleh <strong>@item.AuthorName</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5 text-muted">
+                Belum ada artikel yang dipublikasikan.
+            </div>
+        </div>
+    }
+</section>

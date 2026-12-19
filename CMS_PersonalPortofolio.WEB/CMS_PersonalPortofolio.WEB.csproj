@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CMS_PersonalPortofolio.DTO\CMS_PersonalPortofolio.DTO.csproj" />
+    <ProjectReference Include="..\CMS_PersonalPortofolio.Service\CMS_PersonalPortofolio.Service.csproj" />
+  </ItemGroup>
+
+</Project>
+

@@ -1,0 +1,61 @@
+@model List<CMS_PersonalPortofolio.DTO.Article.ArticleDTO>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Kelola Artikel";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Daftar Artikel</h4>
+    <a asp-action="Create" class="btn btn-primary btn-sm">+ Tambah Artikel</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 60px;">No</th>
+                            <th>Judul</th>
+                            <th style="width: 160px;">Kategori</th>
+                            <th style="width: 150px;">Penulis</th>
+                            <th style="width: 160px;">Tanggal Dibuat</th>
+                            <th style="width: 210px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int no = 1;
+                        }
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@(no++)</td>
+                                <td>@item.Title</td>
+                                <td>@item.CategoryName</td>
+                                <td>@item.AuthorName</td>
+                                <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    <a asp-controller="Blog" asp-action="Detail" asp-route-id="@item.ArticleID"
+                                       class="btn btn-outline-primary btn-sm" target="_blank">Lihat</a>
+                                    <a asp-action="Edit" asp-route-id="@item.ArticleID" class="btn btn-warning btn-sm">Edit</a>
+                                    <form asp-action="Delete" asp-route-id="@item.ArticleID" method="post" class="d-inline"
+                                          onsubmit="return confirm('Yakin ingin menghapus artikel ini?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="p-3 text-muted small">Belum ada artikel. Silakan tambah artikel baru.</div>
+        }
+    </div>
+</div>
