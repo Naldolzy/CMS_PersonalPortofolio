@@ -8,6 +8,7 @@ namespace CMS_PersonalPortofolio.WEB.Models
         public long ArticleID { get; set; }
 
         [Required(ErrorMessage = "Judul artikel wajib diisi")]
+        [StringLength(200, ErrorMessage = "Judul maksimal 200 karakter")]
         [Display(Name = "Judul Artikel")]
         public string Title { get; set; } = string.Empty;
 

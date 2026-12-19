@@ -48,8 +48,7 @@ namespace CMS_PersonalPortofolio.Repository.Implementations
 
         public async Task<bool> HasArticlesAsync(long categoryId)
         {
-            return await _context.Articles.AnyAsync(x => x.id == categoryId);
-            
+            return await _context.Articles.AnyAsync(x => x.category_id == categoryId);
         }
 
         public async Task<bool> IsNameExistsAsync(string name, long? excludeId = null)
@@ -57,6 +56,9 @@ namespace CMS_PersonalPortofolio.Repository.Implementations
             return await _context.Categories
                 .AnyAsync(x => x.name.Trim().ToLower() == name.Trim().ToLower() && (!excludeId.HasValue || x.id == excludeId.Value));
         }
+
+        public Task<bool> IsSlugExistsAsync(string slug, long? excludeId = null) =>
+            _context.Categories.AnyAsync(x => x.slug == slug && (!excludeId.HasValue || x.id != excludeId.Value));
 
         public async Task<int> SaveAsync()
         {

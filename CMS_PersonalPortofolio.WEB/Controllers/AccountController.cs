@@ -66,6 +66,11 @@ namespace CMS_PersonalPortofolio.WEB.Controllers
                 new Claim(
                     "FullName",
                     result.User.Name
+                ),
+
+                new Claim(
+                    ClaimTypes.Role,
+                    string.Equals(result.User.Role, "admin", StringComparison.OrdinalIgnoreCase) ? "Admin" : "Editor"
                 )
             };
 

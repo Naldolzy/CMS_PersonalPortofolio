@@ -14,6 +14,7 @@ namespace CMS_PersonalPortofolio.Repository.Interfaces
         Task<Users?> GetByEmailAsync(string email);
         Task<Users?> GetByEmailAndPasswordAsync(string email, string password);
         Task<bool> IsExistsByEmail(string email);
+        Task<int> GetUserCountAsync();
         Task<int> SaveChangesAsync();
 
     }

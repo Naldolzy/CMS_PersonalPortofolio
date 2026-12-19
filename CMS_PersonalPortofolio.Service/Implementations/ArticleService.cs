@@ -59,6 +59,14 @@ namespace CMS_PersonalPortofolio.Service.Implementations
             return MapToDto(article);
         }
 
+        public async Task<ArticleDTO?> GetPublishedByIdAsync(long id)
+        {
+            var article = await _articleRepository.GetPublishedByIdAsync(id);
+            if (article == null) return null;
+
+            return MapToDto(article);
+        }
+
         public async Task<ActionMessageDTO> CreateAsync(string title, string content, long categoryId, long userId)
         {
             if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(content))
@@ -75,9 +83,13 @@ namespace CMS_PersonalPortofolio.Service.Implementations
             var article = new Article
             {
                 title = title.Trim(),
+                slug = CreateSlug(title),
+                excerpt = content.Trim().Length > 300 ? content.Trim()[..300] : content.Trim(),
                 content = content.Trim(),
                 category_id = categoryId,
                 user_id = userId,
+                status = "published",
+                published_at = DateTime.Now,
                 created_at = DateTime.Now
             };
 
@@ -108,6 +120,7 @@ namespace CMS_PersonalPortofolio.Service.Implementations
 
             article.title = title.Trim();
             article.content = content.Trim();
+            article.excerpt = article.content.Length > 300 ? article.content[..300] : article.content;
             article.category_id = categoryId;
             article.updated_at = DateTime.Now;
 
@@ -129,6 +142,14 @@ namespace CMS_PersonalPortofolio.Service.Implementations
             await _articleRepository.SaveAsync();
 
             return new ActionMessageDTO { IsSuccess = true, Message = "Artikel berhasil dihapus." };
+        }
+
+        private static string CreateSlug(string title)
+        {
+            var slug = System.Text.RegularExpressions.Regex.Replace(
+                title.Trim().ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-');
+            if (slug.Length > 180) slug = slug[..180].TrimEnd('-');
+            return $"{(string.IsNullOrEmpty(slug) ? "artikel" : slug)}-{Guid.NewGuid():N}";
         }
 
         private static ArticleDTO MapToDto(Article article)

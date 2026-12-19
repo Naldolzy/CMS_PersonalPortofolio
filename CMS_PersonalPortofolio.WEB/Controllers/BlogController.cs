@@ -37,7 +37,7 @@ namespace CMS_PersonalPortofolio.WEB.Controllers
 
         public async Task<IActionResult> Detail(long id)
         {
-            var article = await _articleService.GetByIdAsync(id);
+            var article = await _articleService.GetPublishedByIdAsync(id);
             if (article == null)
             {
                 return NotFound();

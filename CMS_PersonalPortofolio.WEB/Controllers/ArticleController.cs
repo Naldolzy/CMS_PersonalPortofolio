@@ -47,7 +47,7 @@ namespace CMS_PersonalPortofolio.WEB.Controllers
             }
 
             var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!int.TryParse(userIdClaim, out int userId))
+            if (!long.TryParse(userIdClaim, out long userId))
             {
                 return RedirectToAction("Login", "Account");
             }

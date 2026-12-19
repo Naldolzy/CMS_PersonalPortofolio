@@ -1,0 +1,49 @@
+@model List<CMS_PersonalPortofolio.DataAccess.Models.ServiceItem>
+@{
+	Layout = "_AdminLayout";
+	ViewData["Title"] = "Kelola Layanan dan Produk";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h4 class="mb-0">Layanan dan Produk</h4>
+	<a asp-action="Create" class="btn btn-primary btn-sm">+ Tambah Layanan/Produk</a>
+</div>
+
+<div class="card">
+	<div class="card-body p-0">
+		@if (Model.Any())
+		{
+			<div class="table-responsive">
+				<table class="table table-hover mb-0">
+					<thead class="table-light">
+						<tr>
+							<th>Nama</th>
+							<th>Deskripsi</th>
+							<th style="width: 160px;">Aksi</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@item.Name</td>
+								<td>@item.Description</td>
+								<td>
+									<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+									<form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Hapus layanan/produk ini?');">
+										@Html.AntiForgeryToken()
+										<button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+									</form>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+		else
+		{
+			<p class="p-3 text-muted mb-0">Belum ada layanan atau produk. Tambahkan item untuk ditampilkan di halaman beranda.</p>
+		}
+	</div>
+</div>

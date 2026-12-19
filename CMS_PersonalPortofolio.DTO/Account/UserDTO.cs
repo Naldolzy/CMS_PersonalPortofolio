@@ -11,6 +11,7 @@ namespace CMS_PersonalPortofolio.DTO.Account
         public long UserID { get; set; }
         public string Name { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
+        public string Role { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
     }
 }

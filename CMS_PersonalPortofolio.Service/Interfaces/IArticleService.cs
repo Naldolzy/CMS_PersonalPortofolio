@@ -10,6 +10,7 @@ namespace CMS_PersonalPortofolio.Service.Interfaces
         Task<List<ArticleDTO>> GetLatestAsync(int count);
         Task<List<ArticleDTO>> GetRelatedAsync(long categoryId, long excludeArticleId, int count);
         Task<ArticleDTO?> GetByIdAsync(long id);
+        Task<ArticleDTO?> GetPublishedByIdAsync(long id);
         Task<ActionMessageDTO> CreateAsync(string title, string content, long categoryId, long userId);
         Task<ActionMessageDTO> UpdateAsync(long id, string title, string content, long categoryId);
         Task<ActionMessageDTO> DeleteAsync(long id);

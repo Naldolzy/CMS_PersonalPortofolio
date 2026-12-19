@@ -18,6 +18,7 @@ namespace CMS_PersonalPortofolio.Service
             services.AddScoped<ICategoryService, CategoryService>();
             //
             services.AddScoped<IArticleService, ArticleService>();
+            services.AddScoped<IContentManagementService, ContentManagementService>();
 
             return services;
         }

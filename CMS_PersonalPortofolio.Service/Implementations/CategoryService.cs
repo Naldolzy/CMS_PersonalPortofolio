@@ -35,6 +35,7 @@ namespace CMS_PersonalPortofolio.Service.Implementations
             var category = new Category
             {
                 name = name.Trim(),
+                slug = await GenerateUniqueSlugAsync(name),
                 created_at = DateTime.Now
             };
 
@@ -93,6 +94,24 @@ namespace CMS_PersonalPortofolio.Service.Implementations
             };
         }
 
+        private async Task<string> GenerateUniqueSlugAsync(string name, long? excludeId = null)
+        {
+            var slug = System.Text.RegularExpressions.Regex.Replace(
+                name.Trim().ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-');
+            if (string.IsNullOrEmpty(slug)) slug = "kategori";
+            if (slug.Length > 110) slug = slug[..110].TrimEnd('-');
+
+            var candidate = slug;
+            var suffix = 2;
+            while (await _categoryRepository.IsSlugExistsAsync(candidate, excludeId))
+            {
+                var suffixText = $"-{suffix++}";
+                candidate = $"{slug[..Math.Min(slug.Length, 120 - suffixText.Length)]}{suffixText}";
+            }
+
+            return candidate;
+        }
+
         public async Task<ActionMessageDTO> UpdateAsync(long id, string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -112,6 +131,7 @@ namespace CMS_PersonalPortofolio.Service.Implementations
             }
 
             category.name = name.Trim();
+            category.slug = await GenerateUniqueSlugAsync(name, id);
             _categoryRepository.Update(category);
             await _categoryRepository.SaveAsync();
 

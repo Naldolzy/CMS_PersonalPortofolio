@@ -10,15 +10,18 @@ namespace CMS_PersonalPortofolio.WEB.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IArticleService _articleService;
         private readonly ICategoryService _categoryService;
+        private readonly IContentManagementService _contentService;
 
         public HomeController(
             ILogger<HomeController> logger,
             IArticleService articleService,
-            ICategoryService categoryService)
+            ICategoryService categoryService,
+            IContentManagementService contentService)
         {
             _logger = logger;
             _articleService = articleService;
             _categoryService = categoryService;
+            _contentService = contentService;
         }
 
         public async Task<IActionResult> Index()
@@ -26,14 +29,15 @@ namespace CMS_PersonalPortofolio.WEB.Controllers
             var vm = new HomeViewModel
             {
                 LatestArticles = await _articleService.GetLatestAsync(6),
-                Categories = await _categoryService.GetAllAsync()
+                Categories = await _categoryService.GetAllAsync(),
+                Services = await _contentService.GetServicesAsync(publishedOnly: true)
             };
             return View(vm);
         }
 
-        public IActionResult About()
+        public async Task<IActionResult> About()
         {
-            return View();
+            return View(await _contentService.GetCompanyInformationAsync());
         }
 
         public IActionResult Contact()

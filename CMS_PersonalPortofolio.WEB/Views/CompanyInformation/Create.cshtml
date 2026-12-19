@@ -1,0 +1,25 @@
+@model CMS_PersonalPortofolio.WEB.Models.CompanyInformationFormViewModel
+@{
+	Layout = "_AdminLayout";
+	ViewData["Title"] = "Tambah Informasi Perusahaan";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h4 class="mb-0">Tambah Informasi Perusahaan</h4>
+	<a asp-action="Index" class="btn btn-outline-secondary btn-sm">Kembali</a>
+</div>
+
+<div class="card"><div class="card-body">
+	<form asp-action="Create" method="post">
+		@Html.AntiForgeryToken()
+		<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+		<div class="mb-3"><label asp-for="Profile" class="form-label"></label><textarea asp-for="Profile" class="form-control" rows="4"></textarea><span asp-validation-for="Profile" class="text-danger small"></span></div>
+		<div class="mb-3"><label asp-for="History" class="form-label"></label><textarea asp-for="History" class="form-control" rows="4"></textarea><span asp-validation-for="History" class="text-danger small"></span></div>
+		<div class="mb-3"><label asp-for="Vision" class="form-label"></label><textarea asp-for="Vision" class="form-control" rows="3"></textarea><span asp-validation-for="Vision" class="text-danger small"></span></div>
+		<div class="mb-3"><label asp-for="Mission" class="form-label"></label><textarea asp-for="Mission" class="form-control" rows="4"></textarea><span asp-validation-for="Mission" class="text-danger small"></span></div>
+		<button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+		<a asp-action="Index" class="btn btn-secondary btn-sm">Batal</a>
+	</form>
+</div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -29,36 +29,47 @@
         <p class="text-muted mb-0">Fokus kami adalah kualitas, keamanan, dan kemudahan pengelolaan sistem.</p>
     </div>
     <div class="row g-3">
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body p-4">
-                    <h5 class="fw-semibold text-primary">Pengembangan Web</h5>
-                    <p class="text-muted small mb-0">
-                        Membangun aplikasi web berbasis ASP.NET Core MVC dengan arsitektur N-Tier yang bersih dan terstruktur.
-                    </p>
+        @if (Model.Services.Any())
+        {
+            @foreach (var service in Model.Services)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h5 class="fw-semibold text-primary">@service.Name</h5>
+                            <p class="text-muted small mb-0">@service.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-semibold text-primary">Pengembangan Web</h5>
+                        <p class="text-muted small mb-0">Membangun aplikasi web berbasis ASP.NET Core MVC dengan arsitektur N-Tier yang bersih dan terstruktur.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body p-4">
-                    <h5 class="fw-semibold text-primary">Sistem Manajemen Konten</h5>
-                    <p class="text-muted small mb-0">
-                        Memudahkan tim internal memperbarui berita, kategori, dan informasi perusahaan secara cepat tanpa ubah kode.
-                    </p>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-semibold text-primary">Sistem Manajemen Konten</h5>
+                        <p class="text-muted small mb-0">Memudahkan tim internal memperbarui berita, kategori, dan informasi perusahaan secara cepat tanpa ubah kode.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body p-4">
-                    <h5 class="fw-semibold text-primary">Konsultasi & Dukungan</h5>
-                    <p class="text-muted small mb-0">
-                        Pendampingan teknis berkelanjutan untuk memastikan performa dan keamanan aplikasi tetap terjaga.
-                    </p>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-semibold text-primary">Konsultasi &amp; Dukungan</h5>
+                        <p class="text-muted small mb-0">Pendampingan teknis berkelanjutan untuk memastikan performa dan keamanan aplikasi tetap terjaga.</p>
+                    </div>
                 </div>
             </div>
-        </div>
+        }
     </div>
 </section>
 

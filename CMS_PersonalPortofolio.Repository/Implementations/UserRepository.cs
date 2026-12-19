@@ -40,6 +40,8 @@ namespace CMS_PersonalPortofolio.Repository.Implementations
 
         }
 
+        public Task<int> GetUserCountAsync() => _context.Users.CountAsync();
+
         public async Task<int> SaveChangesAsync()
         {
             return await _context.SaveChangesAsync();

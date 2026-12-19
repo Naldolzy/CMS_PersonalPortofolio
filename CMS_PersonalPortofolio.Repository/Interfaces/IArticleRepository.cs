@@ -14,6 +14,7 @@ namespace CMS_PersonalPortofolio.Repository.Interfaces
         Task<List<Article>> GetLatestAsync(int count);
         Task<List<Article>> GetRelatedAsync(long categoryId, long excludeArticleId, int count);
         Task<Article?> GetByIdAsync(long id);
+        Task<Article?> GetPublishedByIdAsync(long id);
         Task AddAsync(Article article);
         void Update(Article article);
         void Delete(Article article);

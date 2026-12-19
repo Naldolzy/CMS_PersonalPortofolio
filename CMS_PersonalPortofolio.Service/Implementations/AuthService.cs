@@ -23,7 +23,7 @@ namespace CMS_PersonalPortofolio.Service.Implementations
             }
 
             var user = await _userRepository.GetByEmailAsync(loginDto.Email.Trim());
-            if (user == null || !PasswordHasherHelper.VerifyPassword(loginDto.Password, user.password))
+            if (user == null || !user.IsActive || !PasswordHasherHelper.VerifyPassword(loginDto.Password, user.password))
             {
                 return (false, "Email atau password tidak sesuai.", null);
             }
@@ -40,6 +40,7 @@ namespace CMS_PersonalPortofolio.Service.Implementations
                 UserID = user.id,
                 Name = user.name,
                 Email = user.email,
+                Role = user.role,
                 CreatedAt = user.created_at ?? DateTime.Now
             };
 
@@ -67,6 +68,7 @@ namespace CMS_PersonalPortofolio.Service.Implementations
                 name = registerDto.Name.Trim(),
                 email = normalizedEmail,
                 password = PasswordHasherHelper.HashPassword(registerDto.Password),
+                role = await _userRepository.GetUserCountAsync() == 0 ? "admin" : "editor",
                 created_at = DateTime.Now
             };
 

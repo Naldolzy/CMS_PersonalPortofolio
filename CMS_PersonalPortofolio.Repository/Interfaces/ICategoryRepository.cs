@@ -12,6 +12,7 @@ namespace CMS_PersonalPortofolio.Repository.Interfaces
         Task<List<Category>> GetAllAsync();
         Task<Category?> GetByIdAsync(long id);
         Task<bool> IsNameExistsAsync(string name, long? excludeId = null);
+        Task<bool> IsSlugExistsAsync(string slug, long? excludeId = null);
         Task<bool> HasArticlesAsync(long categoryId);
         Task AddAsync(Category category);
         void Update(Category category);

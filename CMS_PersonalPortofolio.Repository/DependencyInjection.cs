@@ -12,6 +12,7 @@ namespace CMS_PersonalPortofolio.Repository
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IArticleRepository, ArticleRepository>();
+            services.AddScoped<IContentRepository, ContentRepository>();
 
             return services;
         }

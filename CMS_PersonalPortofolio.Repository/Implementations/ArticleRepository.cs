@@ -28,6 +28,7 @@ namespace CMS_PersonalPortofolio.Repository.Implementations
             var query = _context.Articles
                 .Include(x => x.Category)
                 .Include(x => x.Users)
+                .Where(x => x.status == "published")
                 .AsQueryable();
 
             if (categoryId.HasValue && categoryId.Value > 0)
@@ -59,6 +60,7 @@ namespace CMS_PersonalPortofolio.Repository.Implementations
             return await _context.Articles
                 .Include(x => x.Category)
                 .Include(x => x.Users)
+                .Where(x => x.status == "published")
                 .OrderByDescending(x => x.created_at)
                 .Take(count)
                 .ToListAsync();
@@ -69,7 +71,7 @@ namespace CMS_PersonalPortofolio.Repository.Implementations
             return await _context.Articles
                 .Include(x => x.Category)
                 .Include(x => x.Users)
-                .Where(x => x.category_id == categoryId && x.id != excludeArticleId)
+                .Where(x => x.status == "published" && x.category_id == categoryId && x.id != excludeArticleId)
                 .OrderByDescending(x => x.created_at)
                 .Take(count)
                 .ToListAsync();
@@ -82,6 +84,12 @@ namespace CMS_PersonalPortofolio.Repository.Implementations
                 .Include(x => x.Users)
                 .FirstOrDefaultAsync(x => x.id == id);
         }
+
+        public Task<Article?> GetPublishedByIdAsync(long id) =>
+            _context.Articles
+                .Include(x => x.Category)
+                .Include(x => x.Users)
+                .FirstOrDefaultAsync(x => x.id == id && x.status == "published");
 
         public async Task AddAsync(Article article)
         {
